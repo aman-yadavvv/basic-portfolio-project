@@ -1,0 +1,21 @@
+
+
+services:
+  app:
+    build:
+      context: .
+
+    container_name: portfolio-app  
+    ports:                        
+      - "8000:8000"
+
+    volumes:
+      - ".:/app"
+
+    restart: always
+    
+    healthcheck:                  
+      test: ["CMD-SHELL", "curl -f http://localhost:8000 || exit 1"]
+      interval: 30s               
+      timeout: 6s
+      retries: 3
