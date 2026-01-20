@@ -4,7 +4,7 @@ pipeline{
     stages{
         stage("clone"){
             steps{
-              git url:"", branch:""  
+              git url:"https://github.com/aman-yadavvv/basic-portfolio-project.git", branch:"main"  
             }
         }
         stage("build"){
@@ -16,7 +16,7 @@ pipeline{
         stage("push to dockerhub"){
             steps{
                 withCredentials([usernamePassword(
-                    credentialsId: "DOCKER_LOG" ,
+                    credentialsId: "dev_log" ,
                     usernameVariable:"USER",
                     passwordVariable:"PASS"
 
