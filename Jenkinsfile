@@ -41,5 +41,16 @@ pipeline{
                 sh "docker compose up -d --build "
             }
         }
-    }   
+    }
+    post{
+        success {
+            emailext 
+                from: "ay7509737@gmail.com",
+                to: "ay7509737@gmail.com",
+                subject: "Deployment Success:",
+                body: "The deployment was successful"
+            
+        }
+    }
 }
+
